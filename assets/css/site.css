@@ -298,6 +298,7 @@ code, kbd, pre, samp { font-family: var(--font-outlier); }
 .service-diagram { max-width: 60rem; overflow: hidden; background: var(--color-paper); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); }
 .service-diagram__viewport { max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; }
 .prose .service-diagram img { width: 100%; min-width: 44rem; max-width: none; border: 0; border-radius: 0; }
+.prose .service-diagram video { width: 100%; background: var(--color-graphite); }
 .service-diagram figcaption { padding: var(--space-xs) var(--space-md); color: var(--color-muted); background: var(--color-paper-2); border-block-start: var(--rule-hair) solid var(--color-rule); font-size: var(--text-sm); }
 .request-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block-start: var(--rule-hair) solid var(--color-ink); }
 .request-summary > div { padding: var(--space-md) var(--space-md) var(--space-md) 0; border-block-end: var(--rule-hair) solid var(--color-rule); }

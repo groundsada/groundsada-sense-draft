@@ -4,10 +4,10 @@ email: sense-info@es.net
 description: >-
   SENSE lets science workflows request, provision, monitor, and troubleshoot
   end-to-end network services across sites and administrative domains.
-url: https://sdn-sense.dev
-baseurl: ""
-repository: sdn-sense/sdn-sense.github.io
-github_username: sdn-sense
+url: https://groundsada.github.io
+baseurl: "/groundsada-sense-draft"
+repository: groundsada/groundsada-sense-draft
+github_username: groundsada
 current_release: "1.6.5"
 logo: /assets/images/sense-mark.svg
 

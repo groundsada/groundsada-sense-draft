@@ -5,12 +5,17 @@ require "json"
 require "nokogiri"
 require "pathname"
 require "uri"
+require "yaml"
 
 site = Pathname.new(ARGV.fetch(0, "_site")).expand_path
 pages = site.glob("**/*.html")
 abort "No rendered HTML pages found in #{site}" if pages.empty?
 
-expected_origin = "https://sdn-sense.dev"
+config_path = Pathname.new(__dir__).join("../_config.yml").expand_path
+config = config_path.file? ? (YAML.safe_load(config_path.read) || {}) : {}
+site_url = config.fetch("url", "https://sdn-sense.dev").to_s.sub(%r{/\z}, "")
+baseurl = ENV.fetch("JEKYLL_BASEURL", config["baseurl"].to_s).strip.sub(%r{/\z}, "")
+expected_origin = "#{site_url}#{baseurl}"
 errors = []
 
 def schema_types(value, found = [])
