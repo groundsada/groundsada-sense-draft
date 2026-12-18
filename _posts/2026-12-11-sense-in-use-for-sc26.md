@@ -5,16 +5,17 @@ date: 2026-12-11 12:00:00 -0600
 summary: "How SENSE provisioned wide-area circuits at SC26 in Chicago across the SCinet NRP cluster, the 559.9 Gbps WC30 Data Tsunami, Rucio/XRootD transfers, distributed LLM serving, and Kubernetes-native P4 networking."
 description: "How SENSE provisioned wide-area circuits at SC26 across the SCinet NRP cluster, the 559.9 Gbps WC30 Data Tsunami, and four NRE demonstrations."
 author: SENSE team
-category: guides
-categories: [guides]
+blog_type: News
+category: news
+categories: [news]
 permalink: /blog/sense-in-use-for-sc26/
 image:
   path: /assets/images/sc26/sense-in-use-sc26-cover.png
   width: 1280
   height: 720
-  alt: Wide-area research network paths converging on Chicago for SC26
+  alt: ESnet SENSE wide-area research network paths converging on SCinet in Chicago
 cover: /assets/images/sc26/sense-in-use-sc26-cover.png
-cover_alt: "Wide-area research network paths converging on Chicago for SC26"
+cover_alt: "ESnet SENSE wide-area research network paths converging on SCinet in Chicago"
 cover_width: 1280
 cover_height: 720
 video: /assets/videos/sense_sc26_narrated.mp4
