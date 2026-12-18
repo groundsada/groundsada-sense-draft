@@ -2,8 +2,8 @@
 layout: article
 title: "SENSE in use for SC26"
 date: 2026-12-11 12:00:00 -0600
-summary: "How SENSE provisioned nine wide-area circuits carrying 14.7 PB at SC26 in Chicago, from the SCinet NRP cluster and the 559.9 Gbps WC30 Data Tsunami to the NRE-106, NRE-107, NRE-108, and NRE-122 demonstrations."
-description: "How SENSE provisioned nine wide-area circuits carrying 14.7 PB at SC26 in Chicago across the SCinet NRP cluster, the WC30 Data Tsunami, and NRE demonstrations."
+summary: "How SENSE provisioned wide-area circuits at SC26 in Chicago across the SCinet NRP cluster, the 559.9 Gbps WC30 Data Tsunami, Rucio/XRootD transfers, distributed LLM serving, and Kubernetes-native P4 networking."
+description: "How SENSE provisioned wide-area circuits at SC26 across the SCinet NRP cluster, the 559.9 Gbps WC30 Data Tsunami, and four NRE demonstrations."
 author: SENSE team
 category: guides
 categories: [guides]
@@ -21,26 +21,29 @@ video: /assets/videos/sense_sc26_narrated.mp4
 video_poster: /assets/images/sc26/sense-sc26-poster.png
 video_width: 2560
 video_height: 1440
-video_caption: "Narrated walkthrough of SENSE at SC26 (2 min 31 s): the SCinet NRP cluster, the WC30 Data Tsunami, NRE-122, NRE-106, NRE-107, NRE-108, and live circuit and host telemetry."
+video_caption: "Narrated walkthrough of SENSE at SC26 (2 min 31 s): the SCinet NRP cluster, the WC30 Data Tsunami, NRE-122, NRE-106, NRE-107, NRE-108, and live circuit monitoring."
 ---
-At [Supercomputing 2026 (SC26)](https://sc26.supercomputing.org/) in Chicago, [SCinet](https://sc26.supercomputing.org/scinet/), the conference's volunteer-built research network, carried 103.20 PB across 39 wide-area circuits during its capture window (October 29 – November 19, measured by [InMon](https://inmon.com/) telemetry). SENSE managed nine of those circuits, which carried about 14.7 PB while SCinet provisioned the rest.
+At [Supercomputing 2026 (SC26)](https://sc26.supercomputing.org/) in Chicago, [SCinet](https://sc26.supercomputing.org/scinet/), the conference's volunteer-built research network, carried 103.20 PB across 39 wide-area circuits during its capture window (October 29 – November 19). SENSE managed nine of those circuits, carrying about 14.7 PB while SCinet provisioned the rest.
 
-This post covers how SENSE was used on the show floor, starting with the SCinet NRP cluster and the [Network Research Exhibition (NRE)](https://sc26.supercomputing.org/scinet/network-research-exhibition/) demonstrations that ran across it.
+This post covers how SENSE was used on the show floor, starting with the SCinet NRP cluster and the four [Network Research Exhibition (NRE)](https://sc26.supercomputing.org/scinet/network-research-exhibition/) demonstrations that ran across it.
 
 <!--more-->
 
 <figure class="service-diagram">
   <div class="service-diagram__viewport" tabindex="0" role="region" aria-label="Scrollable diagram of SCinet NRP cluster and Caltech booth topology">
-    <img src="{{ '/images/sc26/caltech_booth_5438_topology.png' | relative_url }}" alt="SCinet NRP cluster and Caltech booth 5438 topology showing the Cisco 8100 switch, two Cisco GPU blades, three Caltech servers, and SENSE Layer 2 paths" width="3420" height="1335" loading="lazy">
+    <img src="{{ '/images/sc26/caltech_booth_5438_topology.svg' | relative_url }}" alt="SCinet NRP cluster and Caltech booth 5438 topology showing the Cisco 8100 switch, two Cisco GPU blades, three Caltech servers, and SENSE Layer 2 paths" width="938" height="366" loading="lazy">
   </div>
   <figcaption>A Cisco 8100 switch and two Cisco GPU blades in the SCinet operations center, plus three Caltech servers in booth #5438, joined the <a href="https://nrp.ai/">National Research Platform (NRP)</a>. SENSE placed research VLANs on the switch and built the paths shown in green.</figcaption>
 </figure>
 
-## The SCinet NRP cluster and the Data Tsunami
+## The SCinet NRP cluster, Data Tsunami, and NRE-122
 
-The cluster was built and operated as a temporary extension of NRP's Kubernetes fabric: a Cisco 8100 Series 800G switch running open-source SONiC, two Cisco GPU blades in the NOC, and three Caltech servers in booth #5438. With the switch registered in SENSE as a site, SENSE placed VLANs on its ports automatically. Over the five conference days the blades' host interfaces carried 329 TB—including about 317 TB of CMS XRootD and Rucio traffic across two SENSE VLANs for [NRE-122]({{ '/blog/customized-end-to-end-services-sense-sc26/' | relative_url }})—and the booth's circuits carried about 43 PB.
+In SCinet NOC (#3034), a Cisco 8122-64EH-O (8100 Series) 800G switch running open-source SONiC and two Cisco UCS X210c M8 GPU blades (`2× NVIDIA L40S` in one, `2× NVIDIA H100 NVL` in the other, each with two 100G links), together with three 400G Caltech servers in booth #5438, joined NRP's Nautilus Kubernetes cluster, which spans 129 sites across more than 80 institutions. Registered as a SENSE site, the switch accepted research VLANs automatically and reached a 3.18 Tbps five-minute peak in SENSE counters.
 
-The showpiece was the WC30 Data Tsunami: one SCinet circuit carrying eight SENSE paths from four Internet2 cities into a single Caltech server, which reached a simultaneous 559.9 Gbps across both directions in a test and carried 1.00 PB over the capture window.
+Over the five conference days the Cisco blades carried 329 TB across their host interfaces, while Caltech booth #5438 carried about 43 PB across its circuits:
+
+- **WC30 Data Tsunami.** One SCinet circuit carried eight SENSE paths from four Internet2 cities—StarLight Chicago, Minneapolis, Dallas, and Denver—into a single Caltech server, reaching 559.9 Gbps simultaneously across both directions (`365.3 Gbps` inbound and `194.6 Gbps` outbound) and moving 1.00 PB over the capture window.
+- **NRE-122 workflow transfers.** On the two Cisco blades, 317 TB crossed two dedicated SENSE VLANs (`VLAN 3127` to UC San Diego at 140.2 TB, and `VLAN 2011` to Internet2 Ann Arbor at 177.1 TB) alongside verified CERN CMS XRootD and Rucio data-movement jobs, where Rucio and the Data Movement Manager (DMM) bind priority transfers to SENSE paths and fall back to default routing automatically. See [Customized End-to-End Services for Science Workflows via SENSE]({{ '/blog/customized-end-to-end-services-sense-sc26/' | relative_url }}) for the accompanying theater talk.
 
 <figure class="service-diagram">
   <div class="service-diagram__viewport" tabindex="0" role="region" aria-label="Scrollable chart of Caltech booth 5438 circuit volumes and WC30 simultaneous throughput">
@@ -51,7 +54,9 @@ The showpiece was the WC30 Data Tsunami: one SCinet circuit carrying eight SENSE
 
 ## NRE-106: one 501B model across two sites
 
-NRE-106 tested where to split a language model too large for one site, running a 501-billion-parameter mixture-of-experts model between UC San Diego and Internet2 Ann Arbor over a 90 Gbps, 50.9 ms SENSE circuit. The table below compares median per-token latency for 8,000-token prompts at 16 concurrent requests, and behavior when the circuit's bandwidth is capped at the mean demand:
+NRE-106 tested where to split a language model too large for one site. Using vLLM and NVIDIA NIXL over TCP, it served `Reflection Beam 1.0` (a 501.3-billion-parameter sparse mixture-of-experts model with 23.4B active parameters) across `8× A100-80GB` nodes at UC San Diego / SDSC and Internet2 MACC in Ann Arbor. SENSE connected the two sites with a 90 Gbps `guaranteedCapped`, 50.9 ms Layer 2 circuit across seven hops and four network operators (NRP SDSC, OASIS, FABRIC, and Internet2 AL2S), exposed into pods by SiteRM as Multus `macvlan` (`net1`) interfaces.
+
+Across 58,236 requests, the study compared layer pipelining against prefill/decode disaggregation at 8,000-token prompts and 16 concurrent requests:
 
 | Architecture | 8k-prompt token latency | 1× bandwidth cap |
 |:--|--:|:--|
@@ -59,23 +64,37 @@ NRE-106 tested where to split a language model too large for one site, running a
 | Layers split across sites | stalled near 210 ms | 16 of 16 requests failed |
 | Prompt processing and generation split across sites | 12 ms | 62% of throughput kept, no failures (single run) |
 
-- **Splitting layers across the wide area stalls.** Token latency rose about 4 ms for every millisecond of round-trip time at 16 concurrent requests (a five-point fit), leaving over 99% of the 90 Gbps circuit idle.
-- **Splitting prefill from decode works.** It matched single-site generation speed in repeated runs and smoothed long-prompt decoding by about 18× at 8,000 tokens. It does not prove the circuit itself mattered: the routed network matched SENSE within noise, and no isolation test was run.
+- **Splitting layers across the wide area stalls.** Token latency rose about 4 ms for every millisecond of round-trip time at 16 concurrent requests, peaking at 783 Mbps and leaving over 99% of the 90 Gbps circuit idle.
+- **Splitting prefill from decode works.** Shipping the key-value cache once per request matched single-node decode speed (`1,313` vs. `1,279 tok/s` at concurrency 64), smoothed 8k-prompt decoding by about 18×, and followed a linear wire-cost rule of `40.4 KB` per prompt token plus `77.8 MB` per request—making bandwidth needs predictable from prompt length. A three-site run pooling the show-floor H100 NVL with UC San Diego also cut 8k-prompt first-token time from 15.9 s to 10.6 s over NRP's routed network.
 
-## NRE-107 and NRE-108
+## NRE-107: circuits as Kubernetes objects
 
-NRE-107 turned circuits into Kubernetes objects: the `SensePath` operator holds 25 SENSE resources (24 active) and requests, modifies, and removes circuits from manifests. A development-orchestrator test raised one path from 1 to 10 Gbps in place, and a five-class P4 hardware testbed sustained rule updates at over 30,000 rules/s on BlueField-2 DPUs.
+Hosted with the SCinet Research Hotel (#3532), NRE-107 paired the Kubernetes-native `SensePath` operator with NRP's distributed P4 testbed—32 Xilinx Alveo U55C FPGAs, seven BlueField-2 DPUs across PacWave peering points, and an Arista Tofino2 switch—so users could request multi-domain Layer 2 circuits declaratively:
 
-NRE-108 put the cluster behind [NRP's AI gateway](https://nrp.ai/llms/). Sixteen [Massed Compute](https://massedcompute.com/) Blackwell GPUs in North Carolina handled 836,596 routed requests—about half of NRP's Qwen and Gemma traffic from November 16—while the two Cisco blades on the show floor handled an estimated 53,600 requests over the conference week.
+```yaml
+apiVersion: sense.nrp-nautilus.io/v1
+kind: SensePath
+metadata:
+  name: floor-to-sdsc
+spec:
+  endpoint1: <site A port URN>
+  endpoint2: <site B port URN>
+  bandwidth: 10000   # Mbps
+  vlan: any
+  autoCreateNAD: true
+```
+
+In production on NRP, the operator held 25 `SensePath` resources (24 active), automatically created Multus `NetworkAttachmentDefinition` objects so pods attached directly to the provisioned VLAN, and cleaned up both the NAD and the SENSE circuit on `kubectl delete`. A development-orchestrator test scaled a path from 1 to 10 Gbps in place, while the P4 data plane sustained batched rule updates at 30,084 rules/s on BlueField-2 DPUs.
+
+## NRE-108: show-floor and remote GPUs behind one gateway
+
+NRE-108 placed show-floor and remote bare-metal GPUs behind [NRP's AI gateway](https://nrp.ai/llms/), an OpenAI-compatible service used by research and classroom projects across NRP. Users called one endpoint while the gateway routed requests across available backends:
+
+- **Show-floor Cisco blades (Chicago).** Serving `gpt-oss-120b` on the H100 NVL blade (`66 ms` median first-token latency) and `Gemma 4 12B` on the L40S blade, the two NOC blades handled an estimated 53,600 requests (~98% HTTP 200) and logged 125 GPU-hours with zero GPU XID errors.
+- **Massed Compute cluster (Raleigh-Durham).** Two bare-metal servers with 16 NVIDIA RTX PRO 6000 Blackwell GPUs (`1,536 GB` VRAM) received 836,596 routed requests and completed 738,403—processing 10.89 billion prompt tokens (`80.9%` served from prefix cache) and generating 424.3 million tokens for more than 100 NRP projects. From November 16 they absorbed about half of NRP's Qwen and Gemma demand, freeing the Ann Arbor A100 node for NRE-106.
 
 ## Seeing it live
 
-SENSE's [Real-Time Monitor (RTMon)]({{ '/architecture/' | relative_url }}#real-time-monitoring-rtmon) follows the circuits that SENSE builds. [InMon's sFlow](https://sflow.org/) telemetry adds the view from hosts and optics, and the two together follow a path from host to host.
+SENSE's [Real-Time Monitor (RTMon)]({{ '/architecture/' | relative_url }}#real-time-monitoring-rtmon) builds a dedicated Grafana dashboard for each provisioned service instance from its manifest, per-site Prometheus exporters, and the SiteRM frontends along the path, and can submit ping, traceroute, and throughput checks directly to participating sites. Alongside RTMon, the SENSE Integrated Operations Portal (IOP) and Data Movement Manager (DMM) bring Rucio transfer state, SiteRM health, and the live SENSE-O multi-domain topology together in a single operational view.
 
-## Operational lessons
-
-- **Probe before trusting `READY`.** Two SENSE legs built for NRE-106 reported ready but passed no packets; active ping and ARP checks would have caught it before the pool fell back to NRP's routed network.
-- **Tune the hosts.** On the 50.9 ms circuit, multi-queue interfaces and TCP BBR raised single-path throughput from 17 to 85.6 Gbps in a pre-conference benchmark; this was not re-verified in November.
-- **Keep per-circuit monitoring after teardown,** so short-lived circuits can still be reviewed after an experiment ends.
-
-These SC26 demonstrations brought together [ESnet](https://www.es.net/), SCinet, Caltech, UC San Diego / SDSC, Internet2, [NRP](https://nrp.ai/), FABRIC, Cisco Systems, Massed Compute, and InMon Corp., supported by U.S. Department of Energy Office of Science Contract DE-AC02-05CH11231 and National Science Foundation Awards OAC-2112167 and 1935966. For more on the ESnet theater talk and Rucio/CMS workflow demos at the conference, see [Customized End-to-End Services for Science Workflows via SENSE]({{ '/blog/customized-end-to-end-services-sense-sc26/' | relative_url }}).
+These SC26 demonstrations brought together [ESnet](https://www.es.net/), SCinet, Caltech, UC San Diego / SDSC, Internet2, [NRP](https://nrp.ai/), FABRIC, StarLight, PacWave, Cisco Systems, and [Massed Compute](https://massedcompute.com/), supported by U.S. Department of Energy Office of Science Contract DE-AC02-05CH11231 and National Science Foundation Awards OAC-2112167 and 1935966.

@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="703.542859pt" height="274.62857pt" viewBox="0 0 703.542859 274.62857" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-15T15:23:37.656586</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 274.62857 
+L 703.542859 274.62857 
+L 703.542859 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 24.624 116.717142 
+L 201.916801 116.717142 
+Q 211.062858 116.717142 211.062858 113.146971 
+L 211.062858 20.047886 
+Q 211.062858 16.477714 201.916801 16.477714 
+L 24.624 16.477714 
+Q 15.477943 16.477714 15.477943 20.047886 
+L 15.477943 113.146971 
+Q 15.477943 116.717142 24.624 116.717142 
+z
+" clip-path="url(#p3ecfcd27b5)" style="fill: #f2f7fd; stroke: #2a78d6; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 24.624 232.061142 
+L 201.916801 232.061142 
+Q 211.062858 232.061142 211.062858 228.490971 
+L 211.062858 135.391885 
+Q 211.062858 131.821714 201.916801 131.821714 
+L 24.624 131.821714 
+Q 15.477943 131.821714 15.477943 135.391885 
+L 15.477943 228.490971 
+Q 15.477943 232.061142 24.624 232.061142 
+z
+" clip-path="url(#p3ecfcd27b5)" style="fill: #f7f8fa; stroke: #3d4552; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 253.978972 116.717142 
+L 441.121373 116.717142 
+Q 450.26743 116.717142 450.26743 113.146971 
+L 450.26743 20.047886 
+Q 450.26743 16.477714 441.121373 16.477714 
+L 253.978972 16.477714 
+Q 244.832915 16.477714 244.832915 20.047886 
+L 244.832915 113.146971 
+Q 244.832915 116.717142 253.978972 116.717142 
+z
+" clip-path="url(#p3ecfcd27b5)" style="fill: #f7f8fa; stroke: #2a78d6; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 253.978972 232.061142 
+L 441.121373 232.061142 
+Q 450.26743 232.061142 450.26743 228.490971 
+L 450.26743 135.391885 
+Q 450.26743 131.821714 441.121373 131.821714 
+L 253.978972 131.821714 
+Q 244.832915 131.821714 244.832915 135.391885 
+L 244.832915 228.490971 
+Q 244.832915 232.061142 253.978972 232.061142 
+z
+" clip-path="url(#p3ecfcd27b5)" style="fill: #f2fbf7; stroke: #1baf7a; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 493.183544 82.388571 
+L 678.918859 82.388571 
+Q 688.064916 82.388571 688.064916 78.8184 
+L 688.064916 17.3016 
+Q 688.064916 13.731429 678.918859 13.731429 
+L 493.183544 13.731429 
+Q 484.037487 13.731429 484.037487 17.3016 
+L 484.037487 78.8184 
+Q 484.037487 82.388571 493.183544 82.388571 
+z
+" clip-path="url(#p3ecfcd27b5)" style="fill: #f2f7fd; stroke: #2a78d6; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 493.183544 159.284571 
+L 678.918859 159.284571 
+Q 688.064916 159.284571 688.064916 155.714399 
+L 688.064916 94.1976 
+Q 688.064916 90.627428 678.918859 90.627428 
+L 493.183544 90.627428 
+Q 484.037487 90.627428 484.037487 94.1976 
+L 484.037487 155.714399 
+Q 484.037487 159.284571 493.183544 159.284571 
+z
+" clip-path="url(#p3ecfcd27b5)" style="fill: #f2fbf7; stroke: #1baf7a; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 493.183544 236.180571 
+L 678.918859 236.180571 
+Q 688.064916 236.180571 688.064916 232.610399 
+L 688.064916 171.093599 
+Q 688.064916 167.523428 678.918859 167.523428 
+L 493.183544 167.523428 
+Q 484.037487 167.523428 484.037487 171.093599 
+L 484.037487 232.610399 
+Q 484.037487 236.180571 493.183544 236.180571 
+z
+" clip-path="url(#p3ecfcd27b5)" style="fill: #f7f8fa; stroke: #3d4552; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 21.106286 258.700113 
+L 43.619657 258.700113 
+" clip-path="url(#p3ecfcd27b5)" style="fill: none; stroke: #2a78d6; stroke-width: 2.6; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 254.682515 258.700113 
+L 277.195887 258.700113 
+" clip-path="url(#p3ecfcd27b5)" style="fill: none; stroke: #1baf7a; stroke-width: 2.6; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 514.993373 258.700113 
+L 537.506744 258.700113 
+" clip-path="url(#p3ecfcd27b5)" style="fill: none; stroke-dasharray: 9.9,6.6; stroke-dashoffset: 0; stroke: #eb6834; stroke-width: 2.2"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 11.4px; font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif; text-anchor: start; fill: #12161d" x="24.624" y="46.814966" transform="rotate(-0 24.624 46.814966)">Caltech Booth #5438 Servers</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif; text-anchor: start; fill: #2d3542" x="24.624" y="76.174294" transform="rotate(-0 24.624 76.174294)">Three 400G NRP hosts + booth DTNs</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif; text-anchor: start; fill: #2d3542" x="24.624" y="101.234151" transform="rotate(-0 24.624 101.234151)">Wide-area trunks</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 11.4px; font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif; text-anchor: start; fill: #12161d" x="24.624" y="162.158965" transform="rotate(-0 24.624 162.158965)">Booth #5438 800G/400G Spine</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif; text-anchor: start; fill: #2d3542" x="24.624" y="191.518294" transform="rotate(-0 24.624 191.518294)">High-speed SONiC &amp; P4 switching</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif; text-anchor: start; fill: #2d3542" x="24.624" y="216.578151" transform="rotate(-0 24.624 216.578151)">Booth wide-area links</text>
+   </g>
+   <g id="line2d_4">
+    <path d="M 113.2704 131.272457 
+L 113.2704 117.2664 
+" clip-path="url(#p3ecfcd27b5)" style="fill: none; stroke: #2a78d6; stroke-width: 2.2; stroke-linecap: square"/>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 11.4px; font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif; text-anchor: start; fill: #12161d" x="253.978972" y="46.814966" transform="rotate(-0 253.978972 46.814966)">SCinet Conference Core</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif; text-anchor: start; fill: #2d3542" x="253.978972" y="76.174294" transform="rotate(-0 253.978972 76.174294)">SCinet wide-area links</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif; text-anchor: start; fill: #2d3542" x="253.978972" y="101.234151" transform="rotate(-0 253.978972 101.234151)">Switches &amp; routers</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 11.4px; font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif; text-anchor: start; fill: #12161d" x="253.978972" y="162.158965" transform="rotate(-0 253.978972 162.158965)">SCinet NOC #3034 — NRP cluster</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif; text-anchor: start; fill: #2d3542" x="253.978972" y="191.518294" transform="rotate(-0 253.978972 191.518294)">Cisco 8100 800G switch</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif; text-anchor: start; fill: #2d3542" x="253.978972" y="216.578151" transform="rotate(-0 253.978972 216.578151)">2 Cisco UCS GPU blades</text>
+   </g>
+   <g id="line2d_5">
+    <path d="M 347.550172 131.272457 
+L 347.550172 117.2664 
+" clip-path="url(#p3ecfcd27b5)" style="fill: none; stroke: #1baf7a; stroke-width: 2.2; stroke-linecap: square"/>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 11.2px; font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif; text-anchor: start; fill: #12161d" x="493.183544" y="35.782286" transform="rotate(-0 493.183544 35.782286)">National Research WAN Sites</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 9.4px; font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif; text-anchor: start; fill: #2d3542" x="493.183544" y="55.704428" transform="rotate(-0 493.183544 55.704428)">ESnet, Internet2, StarLight, CENIC</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 9.4px; font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif; text-anchor: start; fill: #2d3542" x="493.183544" y="72.868714" transform="rotate(-0 493.183544 72.868714)">Research &amp; education networks</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 11.2px; font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif; text-anchor: start; fill: #12161d" x="493.183544" y="112.678285" transform="rotate(-0 493.183544 112.678285)">WC30 SENSE Data Tsunami</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 9.4px; font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif; text-anchor: start; fill: #2d3542" x="493.183544" y="132.600428" transform="rotate(-0 493.183544 132.600428)">WC30 only · 4 Internet2 cities + Chicago</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 9.4px; font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif; text-anchor: start; fill: #2d3542" x="493.183544" y="149.764714" transform="rotate(-0 493.183544 149.764714)">8 SENSE paths on one circuit</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 11.2px; font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif; text-anchor: start; fill: #12161d" x="493.183544" y="189.574285" transform="rotate(-0 493.183544 189.574285)">Remote Research GPU Sites</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 9.4px; font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif; text-anchor: start; fill: #2d3542" x="493.183544" y="209.496428" transform="rotate(-0 493.183544 209.496428)">UC San Diego &amp; Ann Arbor A100s</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 9.4px; font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif; text-anchor: start; fill: #2d3542" x="493.183544" y="226.660713" transform="rotate(-0 493.183544 226.660713)">NRE-106 3-site prefill pool (routed)</text>
+   </g>
+   <g id="line2d_6">
+    <path d="M 451.674516 164.777142 
+L 467.152459 164.777142 
+L 467.152459 124.956 
+" clip-path="url(#p3ecfcd27b5)" style="fill: none; stroke: #1baf7a; stroke-width: 2.3; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_7">
+    <path d="M 451.674516 192.239999 
+L 467.152459 192.239999 
+L 467.152459 193.613142 
+" clip-path="url(#p3ecfcd27b5)" style="fill: none; stroke: #1baf7a; stroke-width: 2.3; stroke-linecap: round"/>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 9.8px; font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif; text-anchor: start; fill: #2d3542" x="49.248" y="262.375113" transform="rotate(-0 49.248 262.375113)">400G/800G SCinet WAN trunks</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 9.8px; font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif; text-anchor: start; fill: #2d3542" x="282.824229" y="262.375113" transform="rotate(-0 282.824229 262.375113)">ESnet SENSE automated Layer-2 paths</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 9.8px; font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif; text-anchor: start; fill: #2d3542" x="543.135087" y="262.375113" transform="rotate(-0 543.135087 262.375113)">Routed NRP network</text>
+   </g>
+   <g id="patch_9">
+    <path d="M 212.469943 66.597428 
+Q 227.596115 66.597428 240.403408 66.597428 
+" clip-path="url(#p3ecfcd27b5)" style="fill: none; stroke: #2a78d6; stroke-width: 2.5; stroke-linecap: round"/>
+    <path d="M 232.903408 61.797428 
+L 240.403408 66.597428 
+L 232.903408 71.397428 
+z
+" clip-path="url(#p3ecfcd27b5)" style="fill: #2a78d6; stroke: #2a78d6; stroke-width: 2.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 212.469943 181.941428 
+Q 227.596115 181.941428 240.496163 181.941428 
+" clip-path="url(#p3ecfcd27b5)" style="fill: none; stroke: #1baf7a; stroke-width: 2.4; stroke-linecap: round"/>
+    <path d="M 232.996163 177.141428 
+L 240.496163 181.941428 
+L 232.996163 186.741428 
+z
+" clip-path="url(#p3ecfcd27b5)" style="fill: #1baf7a; stroke: #1baf7a; stroke-width: 2.4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 451.674516 48.06 
+Q 466.800687 48.06 479.60798 48.06 
+" clip-path="url(#p3ecfcd27b5)" style="fill: none; stroke: #2a78d6; stroke-width: 2.5; stroke-linecap: round"/>
+    <path d="M 472.10798 43.26 
+L 479.60798 48.06 
+L 472.10798 52.86 
+z
+" clip-path="url(#p3ecfcd27b5)" style="fill: #2a78d6; stroke: #2a78d6; stroke-width: 2.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 467.152459 124.956 
+Q 474.539659 124.956 479.79349 124.956 
+" clip-path="url(#p3ecfcd27b5)" style="fill: none; stroke: #1baf7a; stroke-width: 2.3; stroke-linecap: round"/>
+    <path d="M 472.29349 120.156 
+L 479.79349 124.956 
+L 472.29349 129.756 
+z
+" clip-path="url(#p3ecfcd27b5)" style="fill: #1baf7a; stroke: #1baf7a; stroke-width: 2.3; stroke-linecap: round"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 467.152459 193.613142 
+Q 474.539659 193.613142 479.79349 193.613142 
+" clip-path="url(#p3ecfcd27b5)" style="fill: none; stroke: #1baf7a; stroke-width: 2.3; stroke-linecap: round"/>
+    <path d="M 472.29349 188.813142 
+L 479.79349 193.613142 
+L 472.29349 198.413142 
+z
+" clip-path="url(#p3ecfcd27b5)" style="fill: #1baf7a; stroke: #1baf7a; stroke-width: 2.3; stroke-linecap: round"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 451.674516 218.329713 
+Q 466.800687 218.329713 480.071756 218.329713 
+" clip-path="url(#p3ecfcd27b5)" style="fill: none; stroke-dasharray: 9,6; stroke-dashoffset: 0; stroke: #eb6834; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 472.571756 213.529713 
+L 480.071756 218.329713 
+L 472.571756 223.129713 
+z
+" clip-path="url(#p3ecfcd27b5)" style="fill: #eb6834; stroke-dasharray: 9,6; stroke-dashoffset: 0; stroke: #eb6834; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p3ecfcd27b5">
+   <rect x="0" y="0" width="703.542859" height="274.62857"/>
+  </clipPath>
+ </defs>
+</svg>
