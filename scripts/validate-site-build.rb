@@ -167,14 +167,14 @@ blog_links.uniq.each do |href|
   end
 
   document = Nokogiri::HTML(path.read)
-  cover = document.at_css("[data-post-cover] img")
+  cover = document.at_css("[data-post-cover] img, [data-post-cover] video")
   errors << "#{relative_output}: Blog article is missing its cover image" unless cover
 end
 
 first_blog_page = site.join("blog/index.html")
 if first_blog_page.file?
   first_title = Nokogiri::HTML(first_blog_page.read).at_css("[data-blog-entry] .blog-card__title")&.text.to_s.strip
-  unless first_title == "Programmable wide-area networking at SC26 with ESnet SENSE"
+  unless first_title == "SENSE in use for SC26"
     errors << "blog/index.html: unexpected newest entry #{first_title.inspect}"
   end
 end
