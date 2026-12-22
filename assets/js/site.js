@@ -5,9 +5,14 @@ const normalizePath = (path) => {
   return clean || '/';
 };
 
+const baseurl = (document.documentElement.dataset.baseurl || '').replace(/\/$/, '');
 const currentPath = normalizePath(window.location.pathname);
 
 document.querySelectorAll('a[href]').forEach((link) => {
+  const raw = link.getAttribute('href') || '';
+  if (baseurl && raw.startsWith('/') && !raw.startsWith('//') && raw !== baseurl && !raw.startsWith(`${baseurl}/`)) {
+    link.setAttribute('href', `${baseurl}${raw}`);
+  }
   const url = new URL(link.href, window.location.href);
   if (url.origin === window.location.origin && normalizePath(url.pathname) === currentPath) {
     link.setAttribute('aria-current', 'page');

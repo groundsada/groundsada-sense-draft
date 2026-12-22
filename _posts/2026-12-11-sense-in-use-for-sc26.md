@@ -2,8 +2,8 @@
 layout: article
 title: "SENSE in use for SC26"
 date: 2026-12-11 12:00:00 -0600
-summary: "How ESnet's NRE-122 demonstration and nine SENSE-managed circuits carried 14.71 PB at SC26 in Chicago across the SCinet NRP cluster, Rucio/XRootD transfers, distributed LLM serving, and Kubernetes-native P4 networking."
-description: "How ESnet's NRE-122 demonstration and nine SENSE-managed circuits carried 14.71 PB at SC26 across the SCinet NRP cluster and partner NRE workflows."
+summary: "How ESnet's NRE-122 demonstration and 13 wide-area circuits with SENSE VLANs supported Rucio/XRootD transfers, the 559.9 Gbps WC30 Data Tsunami, distributed LLM serving, and Kubernetes-native P4 networking at SC26."
+description: "How ESnet's NRE-122 demonstration and 13 wide-area circuits with SENSE VLANs powered data transfers, distributed LLM serving, and P4 networking at SC26."
 author: SENSE team
 blog_type: News
 category: news
@@ -24,32 +24,40 @@ video_width: 2560
 video_height: 1440
 video_caption: "Narrated walkthrough of SENSE at SC26 (2 min 31 s): NRE-122, the SCinet NRP cluster, the WC30 Data Tsunami, NRE-106, NRE-107, NRE-108, and live circuit monitoring."
 ---
-At [Supercomputing 2026 (SC26)](https://sc26.supercomputing.org/) in Chicago, ESnet's [NRE-122]({{ '/blog/customized-end-to-end-services-sense-sc26/' | relative_url }}) demonstration brought customized end-to-end SENSE network services to the show floor. Across [SCinet](https://sc26.supercomputing.org/scinet/)'s capture window (October 29 – November 19, 103.20 PB over 39 wide-area circuits), SENSE managed nine circuits for NRE-122 and partner workflows—carrying 14.71 PB (14.3%), while SCinet provisioned the remaining 30 directly.
+At [Supercomputing 2026 (SC26)](https://sc26.supercomputing.org/) in Chicago, ESnet's [NRE-122]({{ '/blog/customized-end-to-end-services-sense-sc26/' | relative_url }}) demonstration brought customized end-to-end SENSE network services to the show floor across [SCinet](https://sc26.supercomputing.org/scinet/)'s 39 wide-area circuits (103.20 PB total, October 29 – November 19). Thirteen wide-area circuits carried SENSE VLANs across five provider and exchange paths—StarLight/FABRIC (`WC09`), FIU (`WC26`), ESnet (`WC29`, `WC31`), Internet2 (`WC30`), and LA Arista (`WC34`–`WC41`)—including shared links where SENSE managed specific VLANs alongside other conference traffic.
 
-This post covers NRE-122, the circuits and SCinet NRP cluster behind it, and the partner [Network Research Exhibition (NRE)](https://sc26.supercomputing.org/scinet/network-research-exhibition/) demonstrations that ran across them.
+This post covers NRE-122, those wide-area circuits and the SCinet NRP cluster, and the partner [Network Research Exhibition (NRE)](https://sc26.supercomputing.org/scinet/network-research-exhibition/) demonstrations that ran across them.
 
 <!--more-->
 
 <figure class="service-diagram">
   <div class="service-diagram__viewport" tabindex="0" role="region" aria-label="Scrollable architecture diagram of SENSE at SC26 with SCinet">
-    <img src="{{ '/images/sc26/sense-at-sc26-architecture.jpg' | relative_url }}" alt="SENSE at SC26 with SCinet architecture diagram showing NRE-122, the nine SENSE-managed circuits across Caltech booth 5438, StarLight booth 3651, and Ciena booth 5035, and the SCinet NOC 3034 Cisco 8100 switch and UCS GPU blades" width="2720" height="1530" loading="lazy">
+    <img src="{{ '/images/sc26/sense-at-sc26-architecture.jpg' | relative_url }}" alt="SENSE at SC26 with SCinet architecture diagram showing NRE-122, the wide-area circuits carrying SENSE VLANs across Caltech booth 5438 and StarLight booth 3651, and the SCinet NOC 3034 Cisco 8100 switch and UCS GPU blades" width="2720" height="1530" loading="lazy">
   </div>
-  <figcaption>SENSE-managed circuits and show-floor endpoints across Caltech booth #5438, StarLight booth #3651, Ciena booth #5035, and the SCinet NOC #3034 <a href="https://nrp.ai/">National Research Platform (NRP)</a> cluster.</figcaption>
+  <figcaption>SENSE wide-area circuits and show-floor endpoints across Caltech booth #5438, StarLight booth #3651, and the SCinet NOC #3034 <a href="https://nrp.ai/">National Research Platform (NRP)</a> cluster.</figcaption>
 </figure>
 
 ## NRE-122, SENSE circuits, and the SCinet NRP cluster
 
 NRE-122 (*[Customized End-to-End Services for Science Workflows via SENSE]({{ '/blog/customized-end-to-end-services-sense-sc26/' | relative_url }})*) was the main SENSE demonstration at SC26, showing how workflows such as LHC CMS and ATLAS transfers use Rucio and the Data Movement Manager (DMM) to bind priority traffic to SENSE paths and fall back to default routing automatically. On the two show-floor Cisco GPU blades in SCinet NOC (#3034), 317.3 TB crossed dedicated SENSE VLANs (`140.2 TB` to UC San Diego and `177.1 TB` to Internet2 Ann Arbor) alongside verified CERN CMS XRootD pulls.
 
-The nine SENSE-managed circuits were `WC09`, `WC15`, `WC26`, `WC30`, `WC31`, `WC34`, `WC35`, `WC36`, and `WC58`: six at Caltech booth #5438 carrying 6.11 PB between them (`WC26` for AmLight/FABRIC, `WC30` for the Data Tsunami, `WC31` via the booth SENSE router and counted on the facing Nokia router port rather than WAN ports, and `WC34`, `WC35`, and `WC36` for the booth DTNs, Supermicro host, and NOC GPU blades), two at StarLight booth #3651 (`WC09` and `WC15`, ~8.60 PB including the StarLight end of `WC30`), and `WC58` at Ciena booth #5035 (an NRE-141 all-optical Layer 1 coherent-pluggable path recorded in Ciena's optical records rather than SCinet's Layer 2/Layer 3 counters). On `WC30` alone, the Data Tsunami combined eight SENSE paths from StarLight Chicago, Minneapolis, Dallas, and Denver into one Caltech server at 559.9 Gbps simultaneously (`365.3 Gbps` inbound, `194.6 Gbps` outbound; 996 TB total).
+Across the show floor, SENSE managed VLANs on 13 wide-area circuits:
+
+- **StarLight / FABRIC:** `WC09`
+- **FIU:** `WC26`
+- **ESnet:** `WC29`, `WC31`
+- **Internet2:** `WC30`
+- **LA Arista:** `WC34`, `WC35`, `WC36`, and `WC37`–`WC41` (`WC34`–`WC36` connected through the SCinet NOC cluster and booth #5438, while `WC37`–`WC41` went directly into Caltech booth #5438 without crossing the SCinet cluster)
+
+Some of these links, such as `WC09` and `WC26`, were shared trunks: SENSE controlled specific VLANs on them while other VLANs carried separate conference traffic. On `WC30`, the Data Tsunami combined eight SENSE paths from StarLight Chicago, Minneapolis, Dallas, and Denver into one Caltech server at 559.9 Gbps simultaneously (`365.3 Gbps` inbound, `194.6 Gbps` outbound; 996 TB total).
 
 In SCinet NOC (#3034), a Cisco 8122-64EH-O (8100 Series) 800G SONiC switch (`NRM_SC26`, 3.18 Tbps five-minute peak in SENSE counters) and two Cisco UCS X210c M8 GPU blades (`2× NVIDIA L40S` and `2× NVIDIA H100 NVL`), together with three 400G Caltech servers in booth #5438, joined NRP's Nautilus Kubernetes cluster across 129 sites, carrying 329 TB on the blades' host interfaces over the five conference days.
 
 <figure class="service-diagram">
-  <div class="service-diagram__viewport" tabindex="0" role="region" aria-label="Scrollable chart of Caltech booth 5438 circuit volumes and WC30 simultaneous throughput">
-    <img src="{{ '/images/sc26/fig_caltech_tsunami_and_wan_challenge.png' | relative_url }}" alt="Caltech booth 5438 circuit volumes from October 29 to November 19 alongside simultaneous WC30 throughput by Internet2 city" width="3079" height="1063" loading="lazy">
+  <div class="service-diagram__viewport" tabindex="0" role="region" aria-label="Scrollable chart of simultaneous WC30 Data Tsunami throughput by Internet2 city">
+    <img src="{{ '/images/sc26/video_wc30_paths.png' | relative_url }}" alt="Simultaneous throughput on circuit WC30 across eight SENSE paths from StarLight Chicago, Minneapolis, Dallas, and Denver into a single Caltech server" width="2595" height="1035" loading="lazy">
   </div>
-  <figcaption>Caltech booth #5438 circuit volumes from October 29 to November 19 with SENSE-managed circuits marked (left), and simultaneous throughput on WC30 by Internet2 city (right).</figcaption>
+  <figcaption>Simultaneous throughput on circuit WC30 across eight SENSE paths from StarLight Chicago, Minneapolis, Dallas, and Denver into a single Caltech server (559.9 Gbps combined).</figcaption>
 </figure>
 
 ## NRE-106: one 501B model across two sites
@@ -94,4 +102,4 @@ NRE-108 joined the show-floor compute nodes directly into NRP behind [NRP's AI g
 
 SENSE's [Real-Time Monitor (RTMon)]({{ '/architecture/' | relative_url }}#real-time-monitoring-rtmon) builds a dedicated Grafana dashboard for each provisioned service instance from its manifest, per-site Prometheus exporters, and the SiteRM frontends along the path, and can submit ping, traceroute, and throughput checks directly to participating sites. Alongside RTMon, the SENSE Integrated Operations Portal (IOP) and Data Movement Manager (DMM) bring Rucio transfer state, SiteRM health, and the live SENSE-O multi-domain topology together in a single operational view.
 
-These SC26 demonstrations brought together [ESnet](https://www.es.net/), SCinet, Caltech, UC San Diego / SDSC, Internet2, [NRP](https://nrp.ai/), FABRIC, AmLight, StarLight, PacWave, Ciena, and Cisco Systems, supported by U.S. Department of Energy Office of Science Contract DE-AC02-05CH11231 and National Science Foundation Awards OAC-2112167 and 1935966.
+These SC26 demonstrations brought together [ESnet](https://www.es.net/), SCinet, Caltech, UC San Diego / SDSC, Internet2, [NRP](https://nrp.ai/), FABRIC, FIU / AmLight, StarLight, PacWave, and Cisco Systems, supported by U.S. Department of Energy Office of Science Contract DE-AC02-05CH11231 and National Science Foundation Awards OAC-2112167 and 1935966.
